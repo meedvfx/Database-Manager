@@ -1,89 +1,61 @@
 # Database Manager
 
-![License](https://img.shields.io/badge/license-ISC-blue.svg)
-![Node.js](https://img.shields.io/badge/node.js-v14%2B-green.svg)
+Une interface web légère pour explorer et gérer une base de données MySQL depuis votre navigateur. Database Manager propose un tableau de bord, un explorateur de tables et une console SQL, avec une interface simple à lancer en local.
 
-**Database Manager** est une interface web légère et performante pour gérer vos bases de données MySQL. Conçu comme une alternative simple à phpMyAdmin, cet outil vous permet de surveiller, d'explorer et d'interagir avec vos données directement depuis votre navigateur.
+[![Licence MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Node.js 18+](https://img.shields.io/badge/Node.js-18%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+[![MySQL](https://img.shields.io/badge/MySQL-compatible-4479A1?logo=mysql&logoColor=white)](https://www.mysql.com/)
 
----
+## Fonctionnalités
 
-## ✨ Fonctionnalités Principales
+- **Tableau de bord** : nombre de tables, taille totale et moyenne, index, clés primaires et étrangères, et graphique des dix tables les plus volumineuses.
+- **Explorateur de tables** : consultez les colonnes, types, index et données d’une table. Les données sont affichées par pages de 50 lignes.
+- **Console SQL** : exécutez des requêtes SQL et consultez les lignes renvoyées ou le nombre de lignes affectées.
+- **Connexion MySQL** : renseignez les paramètres de connexion depuis la page d’accueil.
 
-- **🔌 Connexion Simplifiée** : Connectez-vous à n'importe quelle base de données MySQL locale ou distante avec vos identifiants habituels.
-- **📊 Tableau de Bord Analytique** : Visualisez en un coup d'œil la santé de votre base de données :
-  - Taille totale et moyenne des tables.
-  - Nombre d'index, de clés primaires et étrangères.
-  - Graphiques de répartition de l'espace.
-- **file_cabinet Explorateur de Tables** :
-  - Listez toutes les tables de votre base.
-  - Consultez le schéma détaillé (colonnes, types, index).
-  - Naviguez dans les données avec pagination et tri.
-- **⚡ Exécuteur SQL** : Lancez des requêtes SQL brutes pour des besoins spécifiques et exportez les résultats.
+## Prérequis
 
-## 🛠️ Prérequis
+- [Node.js](https://nodejs.org/) 18 ou une version ultérieure.
+- Un serveur MySQL accessible depuis la machine qui exécute l’application.
 
-Avant de commencer, assurez-vous d'avoir installé :
+## Installation et démarrage
 
-- **[Node.js](https://nodejs.org/)** (version 12 ou supérieure)
-- **[MySQL](https://www.mysql.com/)** (ou MariaDB) en cours d'exécution
+Clonez le dépôt et installez les dépendances :
 
-## 🚀 Installation
-
-1. **Cloner le projet**
-   ```bash
-   git clone https://github.com/votre-utilisateur/database-manager.git
-   cd database-manager
-   ```
-
-2. **Installer les dépendances**
-   ```bash
-   npm install
-   ```
-
-## 🏁 Démarrage
-
-1. **Lancer le serveur**
-   ```bash
-   node server.js
-   ```
-
-2. **Accéder à l'application**
-   Ouvrez votre navigateur et allez à l'adresse :
-   [http://localhost:3000](http://localhost:3000)
-
-3. **Se connecter**
-   Entrez les informations de votre base de données (Hôte, Utilisateur, Mot de passe, Nom de la BDD) pour commencer à gérer vos données.
-
-## 📁 Structure du Projet
-
-```
-database-manager/
-├── public/          # Fichiers Frontend (HTML, CSS, JS)
-│   ├── css/         # Styles
-│   ├── js/          # Logique client
-│   └── *.html       # Pages de l'interface
-├── server.js        # Serveur Backend (Express + MySQL)
-├── package.json     # Configuration et dépendances Node.js
-└── README.md        # Documentation
+```bash
+git clone https://github.com/meedvfx/Database-Manager.git
+cd Database-Manager
+npm install
 ```
 
-## 💻 Stack Technique
+Démarrez le serveur :
 
-- **Backend** : Node.js, Express.js
-- **Base de Données** : MySQL2 (Driver)
-- **Frontend** : HTML5, CSS3, JavaScript (Vanilla)
+```bash
+node server.js
+```
 
----
+Ouvrez ensuite [http://localhost:3000](http://localhost:3000) dans votre navigateur. Sur la page de connexion, saisissez l’hôte, le nom d’utilisateur, le mot de passe et le nom de la base de données.
 
-## 👨‍💻 Auteur
+## Sécurité
 
-Ce projet a été développé par **Mohamed ZAHZOUH**.
+**Cette application est destinée à un usage local ou à un environnement de confiance. Ne l’exposez pas directement à Internet.**
 
-- 🌍 **LinkedIn** : [Mohamed ZAHZOUH](https://www.linkedin.com/in/mohamed-zahzouh-1402a7318/)
-- 📧 **Contact** : [mohamedzahzouh2006@gmail.com](mailto:mohamedzahzouh2006@gmail.com)
+Elle ne comporte actuellement ni authentification de l’application ni gestion de sessions isolées : les connexions à la base sont partagées par le serveur. La console SQL exécute les requêtes fournies avec les droits de l’utilisateur MySQL connecté. Utilisez un compte MySQL aux permissions minimales et évitez les requêtes susceptibles de modifier ou supprimer des données importantes.
 
----
+## Technologies
 
-<center>
-  <sub>Réalisé avec ❤️</sub>
-</center>
+- **Serveur** : Node.js, Express 5
+- **Base de données** : MySQL via `mysql2`
+- **Interface** : HTML, CSS et JavaScript
+
+## Contribuer
+
+Les contributions et suggestions sont les bienvenues. Pour signaler un problème ou proposer une amélioration, ouvrez une [issue](https://github.com/meedvfx/Database-Manager/issues). Pour contribuer avec du code, créez une branche, effectuez vos changements et soumettez une pull request.
+
+## Licence
+
+Ce projet est distribué sous licence [MIT](LICENSE).
+
+## Auteur
+
+Développé par [Mohamed ZAHZOUH](https://github.com/meedvfx).
